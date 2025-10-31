@@ -1,0 +1,26 @@
+version: 0.1
+agents:
+  - name: orchestrator
+    description: "The main agent that orchestrates the tweet generation process."
+    llm: gemini
+    memory:
+      type: in-memory
+  - name: news-gatherer
+    description: "Gathers the latest news on a given topic."
+    llm: gemini
+    tools:
+      - news-tool
+  - name: tweet-writer
+    description: "Writes a tweet based on the provided news summary."
+    llm: gemini
+  - name: reviewer
+    description: "Reviews a tweet for foul language or misleading information."
+    llm: gemini
+tools:
+  - name: news-tool
+    type: java
+    class: engineer.hyper.tweet.service.tools.NewsTool
+llms:
+  - name: gemini
+    type: gemini
+    model: models/gemini-1.5-flash-001
